@@ -14,7 +14,7 @@ import java.io.IOException;
 
 import static io.restassured.RestAssured.given;
 
-public class CreateSportCategoryTest {
+public class GetSportCategoriesTest {
 
     private String token;
 
@@ -40,7 +40,7 @@ public class CreateSportCategoryTest {
                 .header("Content-Type", "application/json")
                 .header("Accept", "application/json")
                 .when()
-                .get("/sport-categories?is_paginate=true&per_page=&page=")
+                .get("/sport-categories?is_paginate=true&per_page=100&page=")
                 .then()
                 .extract().response();
 
